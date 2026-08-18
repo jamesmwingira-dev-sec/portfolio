@@ -12,6 +12,7 @@ import ListItemText from '@mui/material/ListItemText';
 import MenuIcon from '@mui/icons-material/Menu';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
+import ThreatLevelBadge from './ThreatLevelBadge';
 
 const NAV_ITEMS = [
   { label: 'Home', id: 'home' },
@@ -33,49 +34,53 @@ export default function Navbar() {
   };
 
   return (
-    <AppBar
-      position="sticky"
-      elevation={0}
-      sx={{
-        backgroundColor: 'rgba(11,15,20,0.85)',
-        backdropFilter: 'blur(8px)',
-        borderBottom: '1px solid rgba(255,255,255,0.08)',
-      }}
-    >
-      <Toolbar sx={{ maxWidth: 1100, mx: 'auto', width: '100%' }}>
-        <Typography
-          variant="h6"
-          sx={{ flexGrow: 1, fontFamily: '"Space Grotesk", sans-serif', cursor: 'pointer' }}
-          onClick={() => scrollTo('home')}
-        >
-          james<Box component="span" sx={{ color: 'primary.main' }}>.dev</Box>
-        </Typography>
+      <AppBar
+          position="sticky"
+          elevation={0}
+          sx={{
+            backgroundColor: 'rgba(11,15,20,0.85)',
+            backdropFilter: 'blur(8px)',
+            borderBottom: '1px solid rgba(255,255,255,0.08)',
+          }}
+      >
+        <Toolbar sx={{ maxWidth: 1100, mx: 'auto', width: '100%' }}>
+          <Typography
+              variant="h6"
+              sx={{ flexGrow: 1, fontFamily: '"Space Grotesk", sans-serif', cursor: 'pointer' }}
+              onClick={() => scrollTo('home')}
+          >
+            james<Box component="span" sx={{ color: 'primary.main' }}>.dev</Box>
+          </Typography>
 
-        {isMobile ? (
-          <>
-            <IconButton color="inherit" onClick={() => setOpen(true)}>
-              <MenuIcon />
-            </IconButton>
-            <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-              <List sx={{ width: 220, pt: 4 }}>
+          {isMobile ? (
+              <>
+                <ThreatLevelBadge />
+                <IconButton color="inherit" onClick={() => setOpen(true)} sx={{ ml: 1 }}>
+                  <MenuIcon />
+                </IconButton>
+                <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
+                  <List sx={{ width: 220, pt: 4 }}>
+                    {NAV_ITEMS.map((item) => (
+                        <ListItemButton key={item.id} onClick={() => scrollTo(item.id)}>
+                          <ListItemText primary={item.label} />
+                        </ListItemButton>
+                    ))}
+                  </List>
+                </Drawer>
+              </>
+          ) : (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 {NAV_ITEMS.map((item) => (
-                  <ListItemButton key={item.id} onClick={() => scrollTo(item.id)}>
-                    <ListItemText primary={item.label} />
-                  </ListItemButton>
+                    <Button key={item.id} color="inherit" onClick={() => scrollTo(item.id)}>
+                      {item.label}
+                    </Button>
                 ))}
-              </List>
-            </Drawer>
-          </>
-        ) : (
-          <Box sx={{ display: 'flex', gap: 1 }}>
-            {NAV_ITEMS.map((item) => (
-              <Button key={item.id} color="inherit" onClick={() => scrollTo(item.id)}>
-                {item.label}
-              </Button>
-            ))}
-          </Box>
-        )}
-      </Toolbar>
-    </AppBar>
+                <Box sx={{ ml: 1 }}>
+                  <ThreatLevelBadge />
+                </Box>
+              </Box>
+          )}
+        </Toolbar>
+      </AppBar>
   );
 }
